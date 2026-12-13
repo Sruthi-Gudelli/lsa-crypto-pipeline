@@ -1,7 +1,6 @@
 # Crpto Market Data Pipeline
-### This project is an automated ETL (Extract, Transform, Load) data pipeline that collects cryptocurrency market data using the CoinGecko API. The pipeline is designed to extract data from the API, clean and validate the data, and load the processed information into an SQLite database for storage and further analysis. Python is used to automate the workflow.
-
----
+### 
+This project is an automated ETL (Extract, Transform, Load) data pipeline that collects cryptocurrency market data using the CoinGecko API. The pipeline is designed to extract data from the API, clean and validate the data, and load the processed information into an SQLite database for storage and further analysis. Python is used to automate the workflow.
 
 ## How to run
 1. Clone or download this repository.
