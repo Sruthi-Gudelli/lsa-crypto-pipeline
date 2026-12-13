@@ -5,4 +5,3 @@
 5. Drop rows with no coin_id, price_usd or extracted_at. Drop prices ≤ 0.
 6. De-duplicate on the natural key (coin_id, extracted_at).
 7. Add derived fields: price_range_24h_pct, volume_to_mcap.
-8. 
