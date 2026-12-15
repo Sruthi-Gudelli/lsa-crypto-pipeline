@@ -102,28 +102,27 @@ def run_extraction(vs_currency: str = 'usd', per_page: int = 100, page: int = 1)
     return save_raw(data)
 
 
-# Creating argument parser
-parser = argparse.ArgumentParser(description="Extract cryptocurrency market data")
-parser.add_argument(
-    "--currency",
-    default="usd",
-    help="Currency for market prices"
-)
-parser.add_argument(
-    "--per-page",
-    type=int,
-    default=100,
-    help="Number of records per page"
-)
-parser.add_argument(
-    "--page",
-    type=int,
-    default=1,
-    help="Page number to fetch"
-)
-args = parser.parse_args()
-
 if __name__ == "__main__":
+    # Creating argument parser
+    parser = argparse.ArgumentParser(description="Extract cryptocurrency market data")
+    parser.add_argument(
+        "--currency",
+        default="usd",
+        help="Currency for market prices"
+    )
+    parser.add_argument(
+        "--per-page",
+        type=int,
+        default=100,
+        help="Number of records per page"
+    )
+    parser.add_argument(
+        "--page",
+        type=int,
+        default=1,
+        help="Page number to fetch"
+    )
+    args = parser.parse_args()
     run_extraction(
         vs_currency=args.currency,
         per_page=args.per_page,
