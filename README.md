@@ -39,19 +39,16 @@ This project addresses that problem by automating the collection and processing 
 
 ## 🏗️ Architecture
 
-┌────────────────┐    ┌────────────────┐    ┌────────────────┐
-│  CoinGecko API │ -> │  extract.py    │ -> │ transform.py   │
-│   (JSON Data)  │    │  Raw JSON      │    │ Pandas Clean   │
-└────────────────┘    │  data/raw/     │    │ + Validate     │
-                      └────────────────┘    └───────┬────────┘
-                                                    │
-                                                    ▼
-┌────────────────┐    ┌────────────────┐    ┌────────────────┐
-│   Streamlit    │ <- │   SQLite DB    │ <- │    load.py     │
-│   Dashboard    │    │   crypto.db    │    │  Load Data     │
-└────────────────┘    └────────────────┘    └────────────────┘
+```mermaid
+flowchart LR
+    A["CoinGecko API<br/>(JSON Data)"] --> B["extract.py<br/>Raw JSON<br/>data/raw/"]
+    B --> C["transform.py<br/>Pandas Cleaning<br/>+ Validation"]
+    C --> D["load.py<br/>Load Data"]
+    D --> E[("SQLite Database<br/>crypto.db")]
+    E --> F["Streamlit<br/>Dashboard"]
 
-       GitHub Actions – Scheduled ETL Pipeline Automation
+    G["GitHub Actions<br/>Scheduled ETL Automation"] -.-> B
+```
        
 GitHub Actions automatically executes the ETL pipeline on a schedule. The updated SQLite database is committed to the GitHub repository, allowing the deployed dashboard to access updated data when it retrieves the latest repository version.
 
@@ -107,7 +104,11 @@ lsa-crypto-pipeline/
 ├── reports/
 │   └── insights.md
 │
-├── .env
+├── app/
+│   └── streamlit_app.py
+│ 
+├── docs/
+│   └── cleaning_rules.md
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -179,10 +180,10 @@ This executes the following stages:
 
 ### 6. Run the Streamlit dashboard
 
-Execute the following command, replacing the example path with your actual Streamlit application filename:
+Execute the following command:
 
 ```bash
-streamlit run path/to/your_dashboard.py
+streamlit run app/streamlit_app.py
 ```
 
 The dashboard will open in your local browser.
@@ -215,7 +216,6 @@ Processed cryptocurrency market data is stored in an SQLite database named `cryp
 
 The composite primary key allows the database to retain multiple historical snapshots for each cryptocurrency while preventing duplicate records for the same coin and extraction timestamp.
 
-An index is also created on `extracted_at` to support timestamp-based queries.
 
 ## 📈 Key Insights
 
